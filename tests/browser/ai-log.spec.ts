@@ -1,0 +1,37 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+test("AI log preserves legacy records and supports add edit export import delete",async({page})=>{
+  const legacy={id:"legacy-real-fixture",date:"2026-11-10",tool:"TEST fixture",purpose:"Legacy preservation test",generated:"Original output",disposition:"Original decision",humanVerification:"Synthetic browser test"};
+  await page.goto("/#ai-log");
+  await page.evaluate(value=>{localStorage.clear();localStorage.setItem("summit-pines-ai-log-v1",JSON.stringify([value]));},legacy);
+  await page.reload();
+  await expect(page.getByRole("table",{name:"AI interaction summary"})).toContainText("Legacy preservation test");
+  await page.getByRole("button",{name:"Edit interaction",exact:true}).click();
+  await expect(page.getByLabel("What we asked",{exact:true})).toHaveValue(legacy.purpose);
+  await page.getByLabel("What the team kept",{exact:true}).fill("Retained original output");
+  await page.getByLabel("What the team changed or rejected",{exact:true}).fill("Corrected a label");
+  await page.getByLabel("Relevant evidence reference",{exact:true}).fill("TEST evidence");
+  await page.getByRole("button",{name:"Save changes",exact:true}).click();
+  await expect(page.getByRole("table",{name:"AI interaction summary"})).toContainText("Corrected a label");
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("summit-pines-ai-log-v1")!))).toEqual([legacy]);
+  const reportEvent=page.waitForEvent("download");
+  await page.getByRole("button",{name:"Export judge report",exact:true}).click();
+  const report=await reportEvent;
+  expect(report.suggestedFilename()).toBe("summit-pines-ai-use-log.html");
+  const html=readFileSync((await report.path())!,"utf8");
+  expect(html).toContain("Original decision");expect(html).toContain("Corrected a label");
+  const exportEvent=page.waitForEvent("download");
+  await page.getByRole("button",{name:"Export JSON",exact:true}).click();
+  const exported=JSON.parse(readFileSync((await (await exportEvent).path())!,"utf8"));
+  expect(exported.entries[0].id).toBe(legacy.id);expect(exported.workShare).toBeUndefined();
+  await page.getByRole("button",{name:"Delete interaction",exact:true}).click();
+  await page.getByRole("button",{name:"Confirm delete",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("table",{name:"AI interaction summary"})).toHaveCount(0);
+  await page.getByLabel("Import log").setInputFiles({name:"verified-test-log.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(exported))});
+  await expect(page.getByRole("table",{name:"AI interaction summary"})).toContainText("Legacy preservation test");
+  await page.getByLabel("Import log").setInputFiles({name:"invalid-test-log.json",mimeType:"application/json",buffer:Buffer.from('{"version":2,"entries":[{"id":"invalid"}]}')});
+  await expect(page.getByRole("status")).toContainText("Log fields must contain text");
+  await expect(page.getByRole("table",{name:"AI interaction summary"}).locator("tbody tr")).toHaveCount(1);
+});

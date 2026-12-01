@@ -1,0 +1,21 @@
+{
+  "reviewed": false,
+  "mappingEvidence": "",
+  "columns": {
+    "date": "REPLACE_DATE_COLUMN",
+    "hour": "REPLACE_HOUR_COLUMN",
+    "dayType": "REPLACE_DAY_TYPE_COLUMN",
+    "shift": "REPLACE_SHIFT_COLUMN",
+    "status": "REPLACE_STATUS_COLUMN",
+    "wait": "REPLACE_WAIT_COLUMN",
+    "handle": "REPLACE_HANDLE_COLUMN"
+  },
+  "dateFormat": "YYYY-MM-DD",
+  "waitUnit": "seconds",
+  "handleUnit": "seconds",
+  "answeredValues": [],
+  "abandonedValues": [],
+  "dayTypeMap": {},
+  "shiftMap": {},
+  "shiftHours": { "Day": [], "Evening": [], "Midnight": [] }
+}
