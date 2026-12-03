@@ -32,6 +32,16 @@ AI assistance supported implementation, verification, documentation, and release
 2. Use **Executive Overview** for the seasonal picture. In **Demand Analysis** and **Wait Time Analysis**, combine month, day type, and shift filters to examine demand, call reasons, and wait distributions.
 3. Choose **Change Dataset / Import New File** to validate a CSV or XLSX file up to 80 MiB and 500,000 records. Review the column mappings and time units before activating the file. Use **Clear dataset** to start over.
 
+### Try CSV import with the sample dataset
+
+[Download the fictional sample CSV](https://summit-pines-operations-intelligenc.vercel.app/datasets/SYNTHETIC-DEMO-2024.csv). The application’s deterministic demo generator produces this file for demonstration and import testing.
+
+1. Open the live dashboard. If a dataset is active, choose **Change Dataset / Import New File**.
+2. Choose **Choose CSV or Excel** and select `SYNTHETIC-DEMO-2024.csv`.
+3. Review the detected columns and choose **Validate & Run Analysis**.
+
+Run `npm run data:sample` to regenerate the sample. `npm test` checks that the committed file matches the generator byte-for-byte.
+
 | Fictional demo metric | Verified result |
 | --- | ---: |
 | Calls | 36,540 |

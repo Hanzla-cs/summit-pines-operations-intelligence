@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "data:inspect": "tsx scripts/inspect.ts",
-    "data:import": "tsx scripts/import.ts"
+    "data:import": "tsx scripts/import.ts",
+    "data:sample": "tsx scripts/generate-sample-dataset.ts"
   },
   "dependencies": {
     "csv-parse": "^7.0.3",

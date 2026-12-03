@@ -43,7 +43,7 @@ import { Panel } from "./panel";
 import { AILog } from "./ai-use-log";
 import { IllustrativePlanning } from "./illustrative-planning";
 import { DemandHeatmap } from "./demand-heatmap";
-import { DataImport, DatasetDetails } from "./data-import";
+import { DataImport, DatasetDetails, SampleDatasetDownload } from "./data-import";
 import { AnalysisProgress } from "./analysis-progress";
 import { useDataset } from "@/lib/use-dataset";
 
@@ -343,6 +343,7 @@ export default function Dashboard() {
             <div><strong>{info?.name ?? data.audit?.sourceFile}</strong>{info?.origin === "synthetic" && <p role="status">Synthetic demo · fictional records</p>}<p>{info?.dateStart} – {info?.dateEnd} · {info?.grain === "hourly" ? "Hourly summaries" : "Call records"} · Session only</p></div>
             <button onClick={dataset.openImport}>Change Dataset / Import New File</button>
             <button onClick={dataset.clear}>Clear dataset</button>
+            <SampleDatasetDownload />
           </section>}
           {active !== "ai-log" && ((dataset.active && dataset.importOpen) || (["overview", "demand", "service"].includes(active) && !dataset.active)) ? <DataImport active={dataset.active} inspection={dataset.inspection} report={dataset.report} phase={dataset.phase} progress={dataset.progress} error={dataset.importError}
             selectFile={dataset.selectFile} preview={dataset.preview} validate={dataset.validate} loadSynthetic={dataset.loadSynthetic} cancel={dataset.cancelImport} /> : <>

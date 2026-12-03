@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Database, FileSpreadsheet, Play, UploadCloud } from "lucide-react";
+import { Database, Download, FileSpreadsheet, Play, UploadCloud } from "lucide-react";
 import type { Field, ImportMapping, Inspection, ValidationReport } from "@/lib/browser-import";
 import type { DatasetInfo } from "@/lib/types";
 
@@ -55,6 +55,14 @@ export function DatasetDetails({ info, report }: { info: DatasetInfo; report?: V
   </details>;
 }
 
+export function SampleDatasetDownload() {
+  return <a className="sample-dataset-download" href="/datasets/SYNTHETIC-DEMO-2024.csv" download
+    title="Fictional CSV generated for demonstration">
+    <Download size={15} aria-hidden="true" />
+    Download Sample Dataset
+  </a>;
+}
+
 export function DataImport(props: Props) {
   const input = useRef<HTMLInputElement>(null);
   const mappingCard = useRef<HTMLElement>(null);
@@ -98,8 +106,11 @@ export function DataImport(props: Props) {
       <section className="verified-import" aria-label="Synthetic public demo">
         <Database size={27} aria-hidden="true" />
         <h2>Explore a fictional holiday season</h2>
-        <p>Load 36,540 reproducible fictional calls to explore demand, waits, and abandonment.</p>
-        <button className="primary-button" onClick={props.loadSynthetic} disabled={busy}>Load Synthetic Demo</button>
+        <p>Don&apos;t have a dataset? Load the interactive demo or download our free synthetic dataset to test the CSV import functionality.</p>
+        <div className="demo-actions">
+          <button className="primary-button" onClick={props.loadSynthetic} disabled={busy}>Load Synthetic Demo</button>
+          {!props.active && <SampleDatasetDownload />}
+        </div>
       </section>
     </div>
     <p className="import-privacy">Files are processed in a browser worker and stay on this device. Refresh clears the active dataset.</p>

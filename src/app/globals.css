@@ -62,7 +62,8 @@ textarea:focus-visible,
   outline: 2px solid var(--cyan);
   outline-offset: 4px;
 }
-button {
+button,
+.sample-dataset-download {
   border: 1px solid var(--border);
   background: #182b3e;
   color: var(--text);
@@ -73,7 +74,8 @@ button {
   justify-content: center;
   gap: 8px;
 }
-button:hover:not(:disabled) {
+button:hover:not(:disabled),
+.sample-dataset-download:hover {
   background: #233c53;
 }
 h1,

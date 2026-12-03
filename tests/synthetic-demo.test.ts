@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { syntheticDemoFile, loadSyntheticDemo } from "../src/lib/synthetic-demo";
 import { analyze } from "../src/lib/analytics";
 
@@ -30,4 +32,20 @@ test("synthetic demo is deterministic, fully validated and labeled fictional", a
   assert.deepEqual(analytics.monthly.map(group => group.calls), [9039, 11958, 15543]);
   assert.equal(analyze(dataset, { month: "2024-12" }).total.calls, 15543);
   assert.equal(analytics.callReasons?.measuredCalls, 36540);
+});
+
+test("published sample CSV matches the generator byte-for-byte with eight columns and unique call IDs", async () => {
+  const file = syntheticDemoFile();
+  const published = await readFile(join("public", "datasets", file.name));
+  assert.ok(published.equals(Buffer.from(await file.arrayBuffer())),
+    "Regenerate the public sample with npm run data:sample");
+  const [header, ...rows] = published.toString("utf8").trimEnd().split("\n");
+  assert.equal(header, "Call_ID,Date,Hour,Abandoned,Wait_Time_Sec,Handle_Time_Sec,Call_Reason,Day_Type");
+  assert.equal(rows.length, 36540);
+  const ids = new Set(rows.map(row => {
+    const fields = row.split(",");
+    assert.equal(fields.length, 8);
+    return fields[0];
+  }));
+  assert.equal(ids.size, 36540);
 });
