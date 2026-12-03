@@ -26,6 +26,8 @@ AI assistance supported implementation, verification, documentation, and release
 
 ## Explore the dashboard
 
+[Open the live dashboard](https://summit-pines-operations-intelligenc.vercel.app)
+
 1. Choose **Load Synthetic Demo** to generate a fictional October–December 2024 call dataset in the browser.
 2. Use **Executive Overview** for the seasonal picture. In **Demand Analysis** and **Wait Time Analysis**, combine month, day type, and shift filters to examine demand, call reasons, and wait distributions.
 3. Choose **Change Dataset / Import New File** to validate a CSV or XLSX file up to 80 MiB and 500,000 records. Review the column mappings and time units before activating the file. Use **Clear dataset** to start over.
