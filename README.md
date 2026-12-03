@@ -1,6 +1,28 @@
 # Summit Pines · Holiday Operations Intelligence
 
-Summit Pines is an academic call-center analytics dashboard. It helps users see when call volume rises, how abandonment varies across time, and where measured waits warrant a closer look. The project originated in the University of Utah IS 2010 Data Analytics Challenge. Hanzla Ali (`Hanzla-cs`) maintains this portfolio edition. Team contribution credits are pending confirmation.
+Summit Pines is an academic call-center analytics dashboard. It helps users see when call volume rises, how abandonment varies across time, and where measured waits warrant a closer look.
+
+## Project Attribution
+
+Originally developed for the Fall 2026 IS 2010 Data Analytics Challenge at the University of Utah.
+
+**Hanzla Ali — Project Creator, Developer & Maintainer**
+
+Independently developed and maintained the Summit Pines Holiday Operations Intelligence application, including:
+
+- Application architecture and full-stack development.
+- Interactive dashboard and data visualization.
+- Data processing, statistical analysis, and analytical verification.
+- Demand analysis and staffing decision-support functionality.
+- Competition presentation and demonstration.
+- Automated testing, security auditing, and release preparation.
+- Portfolio sanitization and deployment preparation.
+
+The portfolio edition uses independently generated synthetic data, original graphics, and illustrative staffing scenarios. Restricted competition materials are excluded.
+
+**Developer:** [Hanzla Ali](https://github.com/Hanzla-cs)
+
+AI assistance supported implementation, verification, documentation, and release preparation.
 
 ## Explore the dashboard
 
