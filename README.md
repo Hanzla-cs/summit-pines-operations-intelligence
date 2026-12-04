@@ -82,4 +82,12 @@ Open [localhost port 3000](http://127.0.0.1:3000). With Microsoft Edge installed
 
 ## Verified checks
 
+The public sample dataset release passed **53 distinct tests**. All **39 analytical and import tests** passed, and all **14 Playwright tests** passed locally and in production.
+
+- The downloadable fictional CSV contains **36,540 unique call records** and matches the deterministic generator byte-for-byte.
+- Signed-out desktop and emulated mobile browser tests verified downloading and reimporting the published CSV.
+- Desktop browser tests reconciled **80 filter combinations and 13,440 heatmap cells** against the generated records.
+
+### December 1, 2026 baseline
+
 The December 1, 2026 production build passed TypeScript checks, **38 analytical and import tests**, and **12 Playwright tests**, with zero failures or skips in either suite. Desktop Edge reconciled **80 filter combinations and 13,440 heatmap cells** against the generated records. Desktop and mobile tests covered demo activation, import and replacement, validation, clearing, and browser-local AI Use Log export. The locked dependency audit reported zero vulnerabilities.
